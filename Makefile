@@ -6,6 +6,16 @@ INC_DIR := $(BUILD_DIR)/include
 
 all: darray llist stack queue iniread memleak arena tree memdump
 
+update:
+	cp _Makefile darray/Makefile
+	cp _Makefile llist/Makefile
+	cp _Makefile stack/Makefile
+	cp _Makefile queue/Makefile
+	cp _Makefile iniread/Makefile
+	cp _Makefile memleak/Makefile
+	cp _Makefile arena/Makefile
+	cp _Makefile tree/Makefile
+
 darray:
 	@mkdir -p $(BUILD_DIR)
 	@mkdir -p $(INC_DIR)
@@ -101,8 +111,15 @@ else
 endif
 	cp $(INC_DIR)/*.h $(HEAD_DIR)
 
-
 clean:
 	rm -R -f $(BUILD_DIR)
+	@cd darray && make clean
+	@cd llist && make clean
+	@cd stack && make clean
+	@cd queue && make clean
+	@cd iniread && make clean
+	@cd memleak && make clean
+	@cd arena && make clean
+	@cd tree && make clean
 
-.PHONY: clean darray llist stack queue iniread memleak arena tree memdump
+.PHONY: update clean darray llist stack queue iniread memleak arena tree memdump

@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../../build/include/darray.h"
+#include "../../darray/include/darray.h"
 #include "../include/tree.h"
 
 #define VERSION "1.0"

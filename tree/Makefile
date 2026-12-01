@@ -7,22 +7,23 @@ LIBNAME:=  $(notdir $(shell echo $(PWD) | tr " " "@"))
 
 SRC_DIR := src
 INC_DIR := include
-LIB_DIR := lib
+LIB_DIR := ../build
 BUILD_DIR := build
 
 SRCS := $(notdir $(wildcard $(SRC_DIR)/*.c))
-OBJS := $(patsubst %.c,%.obj,$(SRCS))
+LIBS := darray
+
 ifeq ($(OS), Windows_NT)
-LIBS = $(wildcard $(LIB_DIR)/*.lib)
+OBJS := $(patsubst %.c,%.obj,$(SRCS))
+LIBS:=$(addprefix $(LIB_DIR)/,$(addsuffix .lib, $(LIBS)))
 STATICNAME:=$(addsuffix .lib,$(LIBNAME))
 SHAREDNAME:=$(addprefix lib, $(addsuffix .dll,$(LIBNAME)))
 else
-LIBS = $(wildcard $(LIB_DIR)/*.a)
+OBJS := $(patsubst %.c,%.o,$(SRCS))
+LIBS:=$(addprefix $(LIB_DIR)/,$(addsuffix .a, $(LIBS)))
 STATICNAME:=$(addsuffix .a,$(LIBNAME))
 SHAREDNAME:=$(addprefix lib, $(addsuffix .so,$(LIBNAME)))
 endif
-
-DEBUG := 1
 
 CC := gcc
 CFLAGS := -Wall
@@ -61,4 +62,12 @@ else
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $^ -o $@
+endif
+
+ifeq ($(OS), Windows_NT)
+%.lib:
+	cd .. && make $(basename $(notdir $@))
+else
+%.a:
+	cd .. && make $(basename $(notdir $@))
 endif

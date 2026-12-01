@@ -11,14 +11,15 @@ LIB_DIR := ../build
 BUILD_DIR := build
 
 SRCS := $(notdir $(wildcard $(SRC_DIR)/*.c))
-OBJS := $(patsubst %.c,%.obj,$(SRCS))
-LIBS := darray
+LIBS :=
 
 ifeq ($(OS), Windows_NT)
+OBJS := $(patsubst %.c,%.obj,$(SRCS))
 LIBS:=$(addprefix $(LIB_DIR)/,$(addsuffix .lib, $(LIBS)))
 STATICNAME:=$(addsuffix .lib,$(LIBNAME))
 SHAREDNAME:=$(addprefix lib, $(addsuffix .dll,$(LIBNAME)))
 else
+OBJS := $(patsubst %.c,%.o,$(SRCS))
 LIBS:=$(addprefix $(LIB_DIR)/,$(addsuffix .a, $(LIBS)))
 STATICNAME:=$(addsuffix .a,$(LIBNAME))
 SHAREDNAME:=$(addprefix lib, $(addsuffix .so,$(LIBNAME)))
