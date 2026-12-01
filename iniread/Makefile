@@ -11,7 +11,7 @@ LIB_DIR := ../build
 BUILD_DIR := build
 
 SRCS := $(notdir $(wildcard $(SRC_DIR)/*.c))
-LIBS :=
+LIBS := darray
 
 ifeq ($(OS), Windows_NT)
 OBJS := $(patsubst %.c,%.obj,$(SRCS))
