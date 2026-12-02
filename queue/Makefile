@@ -1,7 +1,4 @@
 BIN := main
-ifeq ($(OS), Windows_NT)
-BIN := main.exe
-endif
 
 LIBNAME:=  $(notdir $(shell echo $(PWD) | tr " " "@"))
 

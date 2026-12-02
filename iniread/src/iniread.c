@@ -56,6 +56,7 @@ INIREAD iniread_create(char *file, uint32_t flags) {
     if (flags & INIREAD_VERBOSE)
       printf("VERBOSE: Error opening file.\n");
 
+    perror("");
     free(ini);
     iniread_errno = INIREAD_ERROR_FILE_ERROR;
     return NULL;

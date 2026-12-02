@@ -5,6 +5,8 @@
 
 int main() {
   INIREAD ini = iniread_create("test.ini", 0);
+  if (!ini)
+    return 1;
 
   int a;
   iniread_read_int(ini, "Header 01", "var_i", &a);
