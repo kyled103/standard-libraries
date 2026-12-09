@@ -209,6 +209,33 @@ uint32_t darray_insert(DARRAY darray, uint32_t index, void *data) {
   return 1;
 }
 
+uint32_t darray_edit(DARRAY darray, uint32_t index, void *data) {
+  if (!darray || !data) {
+    if (darray && darray->flags & DARRAY_VERBOSE)
+      printf("VERBOSE: Null input parameter.\n");
+
+    darray_errno = DARRAY_ERROR_NULL_INPUT;
+    return 0;
+  }
+
+  if (index >= darray->length) {
+    if (darray->flags & DARRAY_VERBOSE)
+      printf("VERBOSE: Index exceeds length.\n");
+
+    darray_errno = DARRAY_ERROR_BAD_INDEX;
+    return 0;
+  }
+
+  void *dest = &darray->data[index * darray->data_size];
+  memcpy(dest, data, darray->data_size);
+
+  if (darray->flags & DARRAY_VERBOSE)
+    printf("VERBOSE: Data edited at index %u.\n", index);
+
+  darray_errno = DARRAY_ERROR_SUCCESS;
+  return 1;
+}
+
 uint32_t darray_remove(DARRAY darray, uint32_t index,
                        int (*free_func)(void *)) {
   if (!darray) {

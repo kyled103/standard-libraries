@@ -6,6 +6,7 @@
 // Change Log
 // Version  | DATE      | UPDATE
 // 1.0        11/10/26   Initial version
+// 1.1        12/08/26   Created darray_edit
 
 // Flags
 #define DARRAY_VERBOSE 0x1
@@ -26,6 +27,7 @@ uint32_t darray_clear(DARRAY darray, int (*free_func)(void *data));
 uint32_t darray_append(DARRAY darray, void *data);
 uint32_t darray_prepend(DARRAY darray, void *data);
 uint32_t darray_insert(DARRAY darray, uint32_t index, void *data);
+uint32_t darray_edit(DARRAY darray, uint32_t index, void *data);
 
 uint32_t darray_remove(DARRAY darray, uint32_t index,
                        int (*free_func)(void *data));
