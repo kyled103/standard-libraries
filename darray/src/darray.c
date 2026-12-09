@@ -72,7 +72,7 @@ uint32_t darray_destroy(DARRAY *darray, int (*free_func)(void *data)) {
     for (int i = 0; i < (*darray)->length; i++) {
       darray_get_element((*darray), i, &data);
 
-      if (!free_func(data)) {
+      if (!free_func(&data)) {
         if ((*darray)->flags & DARRAY_VERBOSE) {
           printf("VERBOSE: Provided Freeing Function returned 0.\n");
           printf("VERBOSE: Dyanmic Array not destroyed.\n");
