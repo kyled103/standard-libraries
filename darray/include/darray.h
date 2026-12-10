@@ -7,6 +7,8 @@
 // Version  | DATE      | UPDATE
 // 1.0        11/10/26   Initial version
 // 1.1        12/08/26   Created darray_edit
+// 1.2        12/10/26   Fixed darray_remove and darray_clear
+//                       to prevent crashing with a free function.
 
 // Flags
 #define DARRAY_VERBOSE 0x1

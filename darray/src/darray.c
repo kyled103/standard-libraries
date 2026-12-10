@@ -106,7 +106,7 @@ uint32_t darray_clear(DARRAY darray, int (*free_func)(void *data)) {
     for (int i = 0; i < darray->length; i++) {
       darray_get_element(darray, i, &data);
 
-      if (!free_func(data)) {
+      if (!free_func(&data)) {
         if (darray->flags & DARRAY_VERBOSE) {
           printf("VERBOSE: Provided Freeing Function returned 0.\n");
           printf("VERBOSE: Dyanmic Array not cleared.\n");
@@ -255,7 +255,7 @@ uint32_t darray_remove(DARRAY darray, uint32_t index,
     void *data;
     darray_get_element(darray, index, &data);
 
-    if (!free_func(data)) {
+    if (!free_func(&data)) {
       if (darray->flags & DARRAY_VERBOSE) {
         printf("VERBOSE: Provided Freeing Function returned 0.\n");
         printf("VERBOSE: Index not removed.\n");
