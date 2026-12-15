@@ -502,6 +502,7 @@ uint32_t llist_merge_sort(LLIST llist,
     llist->tail->next = NULL;
   }
 
+  free(sorts);
   if (llist->flags & LLIST_VERBOSE)
     printf("VERBOSE: Linked List sorted.\n");
 
