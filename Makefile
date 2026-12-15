@@ -4,7 +4,7 @@
 BUILD_DIR := build
 INC_DIR := $(BUILD_DIR)/include
 
-all: darray llist stack queue iniread memleak arena tree memdump
+all: darray llist stack queue iniread memleak arena tree memdump progress
 
 update:
 	cp _Makefile darray/Makefile
@@ -96,6 +96,16 @@ tree:
 	@echo $@ Built
 	@printf "\e[39m"
 
+progress:
+	@mkdir -p $(BUILD_DIR)
+	@mkdir -p $(INC_DIR)
+	@cd ./$@ && make lib -B
+	@cp ./$@/*.* $(BUILD_DIR)/.
+	@cp ./$@/include/*.h $(INC_DIR)/.
+	@printf "\e[32m"
+	@echo $@ Built
+	@printf "\e[39m"
+
 memdump:
 	cp ./$@/$@_win.h $(INC_DIR)/.
 	cp ./$@/$@_linux.h $(INC_DIR)/.
@@ -121,5 +131,6 @@ clean:
 	@cd memleak && make clean
 	@cd arena && make clean
 	@cd tree && make clean
+	@cd progress && make clean
 
-.PHONY: update clean darray llist stack queue iniread memleak arena tree memdump
+.PHONY: update clean darray llist stack queue iniread memleak arena tree memdump progress
