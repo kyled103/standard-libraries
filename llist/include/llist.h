@@ -6,6 +6,7 @@
 // Change Log
 // Version  | DATE      | UPDATE
 // 1.0        11/11/26   Initial version
+// 1.1        12/15/26   Updated llist_sort
 
 // Flags
 #define LLIST_VERBOSE 0x1
@@ -40,9 +41,8 @@ uint32_t llist_swap_index(LLIST llist, uint32_t index_a, uint32_t index_b);
 uint32_t llist_swap_nodes(LLIST llist, LNODE node_a, LNODE node_b);
 uint32_t llist_select_sort(LLIST llist,
                            int32_t (*sort_func)(const void *a, const void *b));
-// uint32_t llist_merge_sort(LLIST llist,
-//                           int32_t (*sort_func)(const void *a, const void
-//                           *b));
+uint32_t llist_merge_sort(LLIST llist,
+                          int32_t (*sort_func)(const void *a, const void *b));
 uint32_t llist_reverse(LLIST llist);
 
 uint32_t llist_get_data(LLIST llist, uint32_t index, void *output);

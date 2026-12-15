@@ -20,12 +20,27 @@ typedef struct llist_s {
   LNODE tail;
 } *LLIST;
 
+typedef struct {
+  LNODE node;
+  int32_t (*sort_func)(const void *a, const void *b);
+} SORT_STRUCT;
+
 static uint32_t llist_errno = LLIST_ERROR_SUCCESS;
 static char errmsg[64] = {0};
 
 static LNODE create_node(LLIST llist, void *data);
 static uint32_t free_node(LLIST llist, LNODE node,
                           int (*free_func)(void *data));
+
+static int32_t sorting_helper(const void *a, const void *b) {
+  SORT_STRUCT *A = (SORT_STRUCT *)a;
+  SORT_STRUCT *B = (SORT_STRUCT *)b;
+
+  LNODE A_ = A->node;
+  LNODE B_ = B->node;
+
+  return A->sort_func(A_->data, B_->data);
+}
 
 LLIST llist_create(uint32_t data_size, uint32_t flags) {
   if (data_size == 0) {
@@ -445,8 +460,52 @@ uint32_t llist_select_sort(LLIST llist,
 
 uint32_t llist_merge_sort(LLIST llist,
                           int32_t (*sort_func)(const void *a, const void *b)) {
-// TODO: Implement
-#warning llist_merge_sort is not yet implemented
+  if (!llist || !sort_func) {
+    if (llist && llist->flags & LLIST_VERBOSE)
+      printf("VERBOSE: Null input parameter.\n");
+
+    llist_errno = LLIST_ERROR_NULL_INPUT;
+    return 0;
+  }
+
+  if (llist->length == 0 || llist->length == 1) {
+    llist_errno = LLIST_ERROR_SUCCESS;
+    if (llist->flags & LLIST_VERBOSE)
+      printf("VERBOSE: Linked List does not need to be sorted.\n");
+
+    return 1;
+  }
+
+  SORT_STRUCT *sorts = calloc(sizeof(SORT_STRUCT), llist->length);
+  LNODE node = llist->head;
+  for (int i = 0; i < llist->length; i++) {
+    sorts[i].node = node;
+    sorts[i].sort_func = sort_func;
+    node = node->next;
+  }
+
+  qsort(sorts, llist->length, sizeof(SORT_STRUCT), sorting_helper);
+
+  llist->head = sorts[0].node;
+  node = llist->head;
+  for (int i = 1; i < llist->length; i++) {
+    node->next = sorts[i].node;
+    node = node->next;
+  }
+  llist->tail = sorts[llist->length - 1].node;
+
+  if (llist->flags & LLIST_LOOP) {
+    llist->head->prev = llist->tail;
+    llist->tail->next = llist->head;
+  } else {
+    llist->head->prev = NULL;
+    llist->tail->next = NULL;
+  }
+
+  if (llist->flags & LLIST_VERBOSE)
+    printf("VERBOSE: Linked List sorted.\n");
+
+  llist_errno = LLIST_ERROR_SUCCESS;
   return 1;
 }
 
