@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 
 #include "../include/llist.h"
 
@@ -17,15 +16,15 @@ int main() {
     llist_append(list, &i);
   }
 
-  llist_merge_sort(list, sort_func);
-
-  LNODE node = llist_get_head(list);
   int a;
-  while (node) {
-    llist_get_node_data(list, node, &a);
-    printf("%d\n", a);
-    node = llist_get_next(node);
-  }
+  LNODE node = llist_get_node(list, 11);
+  llist_get_node_data(list, node, &a);
+  printf("%d\n", a);
+
+  llist_sort(list, sort_func);
+
+  llist_get_node_data(list, node, &a);
+  printf("%d\n", a);
 
   llist_destroy(&list, 0);
   return 0;

@@ -238,6 +238,13 @@ uint32_t llist_insert(LLIST llist, uint32_t index, void *data) {
   return 1;
 }
 
+uint32_t llist_edit(LLIST llist, uint32_t index, void *data) {
+#warning llist_edit is not yet implemented
+
+  llist_errno = LLIST_ERROR_SUCCESS;
+  return 1;
+}
+
 uint32_t llist_remove(LLIST llist, uint32_t index,
                       int (*free_func)(void *data)) {
   if (!llist) {
@@ -423,43 +430,8 @@ uint32_t llist_swap_nodes(LLIST llist, LNODE node_a, LNODE node_b) {
   return 1;
 }
 
-uint32_t llist_select_sort(LLIST llist,
-                           int32_t (*sort_func)(const void *a, const void *b)) {
-  if (!llist || !sort_func) {
-    if (llist && llist->flags & LLIST_VERBOSE)
-      printf("VERBOSE: Null input parameter.\n");
-
-    llist_errno = LLIST_ERROR_NULL_INPUT;
-    return 0;
-  }
-
-  if (llist->length < 2) {
-    if (llist->flags & LLIST_VERBOSE)
-      printf("VERBOSE: Linked List already sorted.\n");
-
-    llist_errno = LLIST_ERROR_SUCCESS;
-    return 1;
-  }
-
-  for (int i = 0; i < llist->length - 2; i++) {
-    for (int j = i + 1; j < llist->length - 1; j++) {
-      LNODE a = llist_get_node(llist, i);
-      LNODE b = llist_get_node(llist, j);
-
-      if (sort_func(a->data, b->data) > 0)
-        llist_swap_nodes(llist, a, b);
-    }
-  }
-
-  if (llist->flags & LLIST_VERBOSE)
-    printf("VERBOSE: Linked List sorted.\n");
-
-  llist_errno = LLIST_ERROR_SUCCESS;
-  return 1;
-}
-
-uint32_t llist_merge_sort(LLIST llist,
-                          int32_t (*sort_func)(const void *a, const void *b)) {
+uint32_t llist_sort(LLIST llist,
+                    int32_t (*sort_func)(const void *a, const void *b)) {
   if (!llist || !sort_func) {
     if (llist && llist->flags & LLIST_VERBOSE)
       printf("VERBOSE: Null input parameter.\n");

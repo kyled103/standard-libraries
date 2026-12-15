@@ -29,6 +29,7 @@ uint32_t llist_clear(LLIST llist, int (*free_func)(void *data));
 uint32_t llist_append(LLIST llist, void *data);
 uint32_t llist_prepend(LLIST llist, void *data);
 uint32_t llist_insert(LLIST llist, uint32_t index, void *data);
+uint32_t llist_edit(LLIST llist, uint32_t index, void *data);
 
 uint32_t llist_remove(LLIST llist, uint32_t index,
                       int (*free_func)(void *data));
@@ -39,10 +40,8 @@ uint32_t llist_remove_tail(LLIST llist, int (*free_func)(void *data));
 
 uint32_t llist_swap_index(LLIST llist, uint32_t index_a, uint32_t index_b);
 uint32_t llist_swap_nodes(LLIST llist, LNODE node_a, LNODE node_b);
-uint32_t llist_select_sort(LLIST llist,
-                           int32_t (*sort_func)(const void *a, const void *b));
-uint32_t llist_merge_sort(LLIST llist,
-                          int32_t (*sort_func)(const void *a, const void *b));
+uint32_t llist_sort(LLIST llist,
+                    int32_t (*sort_func)(const void *a, const void *b));
 uint32_t llist_reverse(LLIST llist);
 
 uint32_t llist_get_data(LLIST llist, uint32_t index, void *output);
