@@ -131,6 +131,13 @@ uint32_t tree_insert_data(TREE tree, TNODE parent, void *data) {
   return 1;
 }
 
+uint32_t tree_edit_data(TREE tree, TNODE parent, void *data) {
+#warning tree_edit_data is not yet implemented
+
+  tree_errno = TREE_ERROR_SUCCESS;
+  return 1;
+}
+
 uint32_t tree_remove_index(TREE tree, TNODE parent, uint32_t index,
                            int (*free_func)(void *data)) {
   if (!tree) {

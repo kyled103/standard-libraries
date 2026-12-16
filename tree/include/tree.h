@@ -24,6 +24,7 @@ uint32_t tree_destroy(TREE *tree, int (*free_func)(void *data));
 uint32_t tree_clear(TREE tree, int (*free_func)(void *data));
 
 uint32_t tree_insert_data(TREE tree, TNODE parent, void *data);
+uint32_t tree_edit_data(TREE tree, TNODE parent, void *data);
 uint32_t tree_remove_index(TREE tree, TNODE parent, uint32_t index,
                            int (*free_func)(void *data));
 uint32_t tree_remove_node(TREE tree, TNODE node, int (*free_func)(void *data));
