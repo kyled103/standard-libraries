@@ -239,7 +239,10 @@ uint32_t llist_insert(LLIST llist, uint32_t index, void *data) {
 }
 
 uint32_t llist_edit_data(LLIST llist, uint32_t index, void *data) {
-  if (!llist) {
+  if (!llist || !data) {
+    if (llist && llist->flags & LLIST_VERBOSE)
+      printf("VERBOSE: Null input parameter.\n");
+
     llist_errno = LLIST_ERROR_NULL_INPUT;
     return 0;
   }
@@ -257,7 +260,7 @@ uint32_t llist_edit_data(LLIST llist, uint32_t index, void *data) {
 }
 
 uint32_t llist_edit_node(LLIST llist, LNODE node, void *data) {
-  if (!llist || !node) {
+  if (!llist || !node || !data) {
     if (llist && llist->flags & LLIST_VERBOSE)
       printf("VERBOSE: Null input parameter.\n");
 
