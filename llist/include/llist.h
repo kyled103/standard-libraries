@@ -7,6 +7,7 @@
 // Version  | DATE      | UPDATE
 // 1.0        11/11/26   Initial version
 // 1.1        12/15/26   Updated llist_sort
+// 1.2        12/16/26   Created llist_edit_data and llist_edit_node
 
 // Flags
 #define LLIST_VERBOSE 0x1
@@ -29,7 +30,8 @@ uint32_t llist_clear(LLIST llist, int (*free_func)(void *data));
 uint32_t llist_append(LLIST llist, void *data);
 uint32_t llist_prepend(LLIST llist, void *data);
 uint32_t llist_insert(LLIST llist, uint32_t index, void *data);
-uint32_t llist_edit(LLIST llist, uint32_t index, void *data);
+uint32_t llist_edit_data(LLIST llist, uint32_t index, void *data);
+uint32_t llist_edit_node(LLIST llist, LNODE node, void *data);
 
 uint32_t llist_remove(LLIST llist, uint32_t index,
                       int (*free_func)(void *data));

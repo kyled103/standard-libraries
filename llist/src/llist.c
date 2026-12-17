@@ -4,7 +4,7 @@
 
 #include "../include/llist.h"
 
-#define VERSION "1.0"
+#define VERSION "1.2"
 
 typedef struct lnode_s {
   void *data;
@@ -238,8 +238,37 @@ uint32_t llist_insert(LLIST llist, uint32_t index, void *data) {
   return 1;
 }
 
-uint32_t llist_edit(LLIST llist, uint32_t index, void *data) {
-#warning llist_edit is not yet implemented
+uint32_t llist_edit_data(LLIST llist, uint32_t index, void *data) {
+  if (!llist) {
+    llist_errno = LLIST_ERROR_NULL_INPUT;
+    return 0;
+  }
+
+  if (index >= llist->length) {
+    if (llist->flags & LLIST_VERBOSE)
+      printf("VERBOSE: Index exceeds length.\n");
+
+    llist_errno = LLIST_ERROR_BAD_INDEX;
+    return 0;
+  }
+
+  LNODE node = llist_get_node(llist, index);
+  return llist_edit_node(llist, node, data);
+}
+
+uint32_t llist_edit_node(LLIST llist, LNODE node, void *data) {
+  if (!llist || !node) {
+    if (llist && llist->flags & LLIST_VERBOSE)
+      printf("VERBOSE: Null input parameter.\n");
+
+    llist_errno = LLIST_ERROR_NULL_INPUT;
+    return 0;
+  }
+
+  memcpy(node->data, data, llist->data_size);
+
+  if (llist->flags & LLIST_VERBOSE)
+    printf("VERBOSE: Node editted.\n");
 
   llist_errno = LLIST_ERROR_SUCCESS;
   return 1;
